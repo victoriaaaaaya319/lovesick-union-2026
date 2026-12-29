@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffdef9" />
+  <title>癡情工會 2026 年度回顧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261230t" />
+</head>
+<body>
+  <main class="stage" id="stage">
+    <!-- 背景：會跟著換頁移動的愛心漣漪（愛心由 app.js 畫進去） -->
+    <div class="bg" aria-hidden="true">
+      <i class="blob b1"></i>
+      <i class="blob b2"></i>
+      <i class="blob b3"></i>
+      <div class="grain"></div>
+    </div>
+
+    <!-- 上方進度條 -->
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <p class="topline"><span>癡情工會 <span id="top-year"></span></span><span id="chapter-label"></span></p>
+
+    <!-- ========== 封面 ========== -->
+    <section class="slide cover" data-dur="0">
+      <img class="logo rise" style="--i:0" src="images/logo.webp" width="1000" height="381" alt="癡情工會" />
+      <p class="eyebrow rise" style="--i:1">LOVESiCK UNION</p>
+      <h1 class="huge neon rise" style="--i:2" data-text="year"></h1>
+      <p class="title-lg one-line rise" style="--i:3">專屬工友ㄉ年度回顧</p>
+      <p class="start-hint rise" style="--i:5">點一下開始 →</p>
+      <img class="cover-hearts" src="images/deco-hearts.webp" alt="" />
+    </section>
+
+    <!-- ========== 第一章：工友人數 ========== -->
+    <section class="slide chapter" data-dur="3600" data-chapter="第一章">
+      <p class="eyebrow rise" style="--i:0">CHAPTER 01</p>
+      <p class="lead rise" style="--i:1">第一章</p>
+      <h2 class="title-xl neon rise" style="--i:2">工友人數</h2>
+      <p class="sub rise" style="--i:4">這一年，有多少「愛甲超過」的人加入</p>
+    </section>
+
+    <section class="slide" data-dur="6000" data-chapter="第一章 工友人數">
+      <p class="lead rise" style="--i:0">現在，癡情工會總共有</p>
+      <p class="huge neon rise" style="--i:1" data-num="total"></p>
+      <p class="lead rise" style="--i:2">位工友</p>
+    </section>
+
+    <section class="slide" data-dur="7500" data-chapter="第一章 工友人數">
+      <p class="lead rise" style="--i:0">其中</p>
+      <div class="tiers">
+        <div class="tier gold rise" style="--i:1">
+          <span class="tier-name">真金工友</span>
+          <span class="tier-num"><b data-num="goldTotal"></b><small>位</small></span>
+        </div>
+        <div class="tier silver rise" style="--i:2">
+          <span class="tier-name">白銀工友</span>
+          <span class="tier-num"><b data-num="silverTotal"></b><small>位</small></span>
+        </div>
+      </div>
+      <div class="split rise" style="--i:4"><i class="g" id="split-gold"></i><i class="s"></i></div>
+      <p class="sub rise" style="--i:4">真金 <span data-text="goldPct"></span>・白銀 <span data-text="silverPct"></span></p>
+    </section>
+
+    <section class="slide" data-dur="6500" data-chapter="第一章 工友人數">
+      <p class="lead rise" style="--i:0"><span data-text="year"></span> 這一年，有</p>
+      <p class="huge neon rise" style="--i:1" data-num="joined"></p>
+      <p class="lead rise" style="--i:2">位新工友加入</p>
+      <p class="chips rise" style="--i:4">
+        <span class="chip gold">真金 +<span data-text="goldJoined"></span></span>
+        <span class="chip silver">白銀 +<span data-text="silverJoined"></span></span>
+      </p>
+    </section>
+
+    <section class="slide" data-dur="7500" data-chapter="第一章 工友人數">
+      <p class="lead rise" style="--i:0">也就是說，每 10 位工友</p>
+      <div class="hearts rise" style="--i:1" id="hearts" aria-hidden="true"></div>
+      <p class="lead rise" style="--i:6">就有<span data-text="tenWord"></span> <b class="neon num-inline" data-text="tenNum"></b> 位<br />是今年才加入的</p>
+      <p class="sub rise" style="--i:8">今年加入的工友佔全體 <span data-text="joinedPct"></span></p>
+    </section>
+
+    <!-- ========== 第二章：癡心情報 ========== -->
+    <section class="slide chapter" data-dur="3600" data-chapter="第二章">
+      <p class="eyebrow rise" style="--i:0">CHAPTER 02</p>
+      <p class="lead rise" style="--i:1">第二章</p>
+      <h2 class="title-xl neon rise" style="--i:2">癡心情報</h2>
+      <p class="sub rise" style="--i:4">這一年的《癡心情報》電子報<br />你看過幾期呢？</p>
+    </section>
+
+    <section class="slide" data-dur="6000" data-chapter="第二章 癡心情報">
+      <p class="lead rise" style="--i:0">這一年，癡心情報共發布了</p>
+      <p class="huge neon rise" style="--i:1" data-num="published"></p>
+      <p class="lead rise" style="--i:2">篇</p>
+    </section>
+
+    <section class="slide gallery" data-dur="7500" data-chapter="第二章 癡心情報">
+      <p class="lead rise" style="--i:0">這一年的癡心情報</p>
+      <div class="reel rise" style="--i:1"><div class="reel-track" id="reel-a"></div></div>
+      <div class="reel rise" style="--i:2"><div class="reel-track rev" id="reel-b"></div></div>
+      <p class="sub rise" style="--i:4">每一期，都是我們對台灣土地的觀察<br />還有劇場演出背後的花絮</p>
+    </section>
+
+    <section class="slide ranking" data-dur="9500" data-chapter="第二章 癡心情報">
+      <p class="mock" data-mock>模擬數據</p>
+      <p class="eyebrow rise" style="--i:0">TOP <span data-text="top"></span></p>
+      <h2 class="title-md rise" style="--i:0">最多人打開的癡心情報</h2>
+      <ol class="rank" id="rank"></ol>
+      <p class="note rise" style="--i:8" hidden>開信人數・開信率（統計到 OverLove <span id="rank-until"></span>）</p>
+    </section>
+
+    <section class="slide top1" data-dur="7500" data-chapter="第二章 癡心情報">
+      <p class="mock" data-mock>模擬數據</p>
+      <p class="lead rise" style="--i:0">今年最多人打開的是</p>
+      <img class="top1-cover rise" style="--i:1" id="top1-img" alt="" />
+      <p class="eyebrow rise" style="--i:3" id="top1-no"></p>
+      <h2 class="title-md neon rise" style="--i:3" id="top1-title"></h2>
+      <p class="sub rise" style="--i:4"><span id="top1-views"></span> 人開信・開信率 <span id="top1-rate"></span></p>
+    </section>
+
+    <!-- 精選留言：一期一頁，app.js 會照 recap-data.js 的 comments 自動產生，放在結尾前面 -->
+    <template id="tpl-comments">
+      <section class="slide comments" data-dur="9500" data-chapter="第二章 癡心情報">
+        <p class="mock" data-mock-comments>模擬留言</p>
+        <img class="banner rise" style="--i:0" data-c="img" alt="" hidden />
+        <p class="eyebrow rise" style="--i:0" data-c="no"></p>
+        <h2 class="title-md neon rise" style="--i:0" data-c="title"></h2>
+        <p class="sub intro rise" style="--i:1" data-c="intro"></p>
+        <div class="quotes"></div>
+      </section>
+    </template>
+
+    <!-- 留言之間過場的一句話（recap-data.js 的 say） -->
+    <template id="tpl-say">
+      <section class="slide say" data-dur="4500" data-chapter="第二章 癡心情報">
+        <img class="say-heart rise" style="--i:0" src="images/deco-heart.webp" alt="" />
+        <p class="title-md rise" style="--i:1" data-c="say"></p>
+      </section>
+    </template>
+
+    <!-- ========== 結尾 ========== -->
+    <section class="slide ending" data-dur="0">
+      <p class="eyebrow rise" style="--i:0">SEE YOU IN</p>
+      <p class="huge neon rise" style="--i:1" data-text="nextYear"></p>
+      <p class="title-lg one-line rise" style="--i:2">希望有你持續陪伴</p>
+      <p class="sub rise" style="--i:4">謝謝 <span data-text="totalText"></span> 位工友<br />陪我們走過精彩的 <span data-text="year"></span></p>
+    </section>
+
+    <!-- 點左邊回上一頁、點右邊下一頁，也可以左右滑動；按住暫停 -->
+    <button class="tap prev" id="tap-prev" aria-label="上一頁"></button>
+    <button class="tap next" id="tap-next" aria-label="下一頁"></button>
+
+    <!-- 結尾：續約按鈕（連結在 recap-data.js 的 renew）＋下面一行小字「再看一次」 -->
+    <div class="end-actions" id="end-actions" hidden>
+      <a class="btn renew" id="btn-renew" target="_blank" rel="noopener"></a>
+      <button class="replay-link" id="btn-replay">再看一次</button>
+    </div>
+
+    <!-- 操作提示：從封面進到下一頁時出現一次，點一下關掉 -->
+    <div class="guide" id="guide" hidden role="dialog" aria-label="操作說明">
+      <div class="guide-swipe" aria-hidden="true"><span>←</span><svg class="guide-hand" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span>→</span></div>
+      <p class="guide-title">左右滑動，或點畫面兩側換頁</p>
+      <p class="guide-note">按住畫面可以暫停</p>
+      <hr />
+      <svg class="guide-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+      <p class="guide-title">歡迎截圖保存、發布限動</p>
+      <p class="guide-note">並 tag 阮劇團 <b>@our_theatre</b></p>
+      <button class="btn guide-ok" id="guide-ok">知道了</button>
+    </div>
+  </main>
+
+  <script src="recap-data.js?v=20261230t"></script>
+  <script src="app.js?v=20261230t"></script>
+</body>
+</html>
