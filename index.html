@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
   <!-- 操作提示的字型先載好，遮罩出現時才不會先閃一下別的字體 -->
-  <link rel="preload" href="fonts/guide.woff2?v=1" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261230t" />
+  <link rel="preload" href="fonts/guide.woff2?v=2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261230u" />
 </head>
 <body>
   <main class="stage" id="stage">
@@ -121,7 +121,7 @@
       <p class="sub rise" style="--i:4"><span id="top1-views"></span> 人開信・開信率 <span id="top1-rate"></span></p>
     </section>
 
-    <!-- 精選留言：一期一頁，app.js 會照 recap-data.js 的 comments 自動產生，放在結尾前面 -->
+    <!-- 精選留言：一期一頁，app.js 會照 recap-data.js 的 comments 自動產生，放在第三章前面 -->
     <template id="tpl-comments">
       <section class="slide comments" data-dur="9500" data-chapter="第二章 癡心情報">
         <p class="mock" data-mock-comments>模擬留言</p>
@@ -140,6 +140,17 @@
         <p class="title-md rise" style="--i:1" data-c="say"></p>
       </section>
     </template>
+
+    <!-- ========== 第三章：癡情百貨（只有一頁，排在留言後面、結尾前面） ========== -->
+    <section class="slide shop" data-dur="8500" data-chapter="第三章 癡情百貨">
+      <p class="eyebrow rise" style="--i:0">CHAPTER 03</p>
+      <h2 class="title-lg neon rise" style="--i:1">癡情百貨</h2>
+      <p class="lead rise" style="--i:2">今年度熱銷商品</p>
+      <img class="shop-img rise" style="--i:3" src="images/shop-hat.webp" width="720" height="720" alt="癡情の帽" />
+      <p class="title-md neon rise" style="--i:4">癡情の帽</p>
+      <p class="price rise" style="--i:4">799 元</p>
+      <p class="sub rise" style="--i:6">如果你也想買癡情酷周邊<br />記得持續鎖定癡情百貨最新消息</p>
+    </section>
 
     <!-- ========== 結尾 ========== -->
     <section class="slide ending" data-dur="0">
@@ -172,7 +183,7 @@
     </div>
   </main>
 
-  <script src="recap-data.js?v=20261230t"></script>
-  <script src="app.js?v=20261230t"></script>
+  <script src="recap-data.js?v=20261230u"></script>
+  <script src="app.js?v=20261230u"></script>
 </body>
 </html>

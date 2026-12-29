@@ -16,18 +16,18 @@
 /* 字型：由 tools/make-fonts.py 產生 */
 @font-face {
   font-family: "BodyFont"; /* 思源黑體 Noto Sans Mono CJK TC */
-  src: url("fonts/body.woff2?v=11") format("woff2");
+  src: url("fonts/body.woff2?v=12") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "TitleFont"; /* 思源黑體 Noto Sans CJK TC Black */
-  src: url("fonts/title.woff2?v=11") format("woff2");
+  src: url("fonts/title.woff2?v=12") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
 @font-face {
   font-family: "GuideFont"; /* 思源黑體 Noto Sans CJK TC Bold：操作提示用 */
-  src: url("fonts/guide.woff2?v=1") format("woff2");
+  src: url("fonts/guide.woff2?v=2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -187,6 +187,7 @@ body {
 /* 紫色白邊的字 */
 .title-lg, .title-md:not(.neon) { color: var(--purple); -webkit-text-stroke: 6px #fff; paint-order: stroke fill; }
 .title-md:not(.neon) { -webkit-text-stroke-width: 5px; }
+.title-lg.neon { color: var(--neon); -webkit-text-stroke: 7px var(--neon-dark); --drop: 4px; }
 .eyebrow { font-family: "Righteous", "BodyFont", sans-serif; font-size: 15px; letter-spacing: 4px; color: var(--purple); text-shadow: var(--glow); margin-bottom: 10px !important; }
 .lead { font-size: clamp(18px, 5.4vw, 24px); font-weight: 700; line-height: 1.7; text-shadow: var(--glow); }
 .sub { margin-top: 22px !important; font-size: 15px; font-weight: 700; line-height: 1.8; text-shadow: var(--glow); }
@@ -288,6 +289,12 @@ body {
 .slide.active .top1-cover { animation: drop 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) 0.5s both; }
 @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(8deg) scale(0.7); } to { opacity: 1; transform: rotate(-5deg); } }
 .top1 .sub { margin-top: 8px !important; }
+
+/* 第三章 癡情百貨：一頁放完 */
+.shop .title-lg { margin-bottom: 4px; }
+.shop-img { width: min(58%, 30vh); height: auto; aspect-ratio: 1 / 1; margin: 14px 0 16px; border-radius: 18px; rotate: -3deg; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(61, 26, 143, 0.45); }
+.price { margin-top: 4px !important; font-size: 13px; font-weight: 700; text-shadow: var(--glow); }
+.shop .sub { margin-top: 16px !important; }
 
 /* 精選留言：一則一張卡，左右交錯、微微歪 */
 .comments { padding-left: 22px; padding-right: 22px; }

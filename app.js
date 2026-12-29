@@ -93,7 +93,8 @@
   const MAX_PER_PAGE = 3;   // 一頁最多幾則
   const MAX_CHARS = 150;    // 一頁最多幾個字，超過就分到下一頁
   const MAX_CHARS_IMG = 125; // 有橫幅圖的頁面放得比較少
-  const addPage = (page) => $("#stage").insertBefore(page, $(".slide.ending"));
+  // 留言頁插在第三章（癡情百貨）前面；沒有第三章的話就插在結尾前面
+  const addPage = (page) => $("#stage").insertBefore(page, $(".slide.shop") || $(".slide.ending"));
   (D.news.comments || []).forEach((group) => {
     // 過場的一句話
     if (group.say) {
