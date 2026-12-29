@@ -32,6 +32,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "NeonFont"; /* 源泉圓體 GenSenRounded2 TW Heavy：螢光綠的大標題和大數字用 */
+  src: url("fonts/neon.woff2?v=1") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -192,6 +199,8 @@ body {
 .lead { font-size: clamp(18px, 5.4vw, 24px); font-weight: 700; line-height: 1.7; text-shadow: var(--glow); }
 .sub { margin-top: 22px !important; font-size: 15px; font-weight: 700; line-height: 1.8; text-shadow: var(--glow); }
 .huge, .title-xl, .title-lg, .title-md, .tier-num b, .rk, .num-inline { font-family: "TitleFont", "BodyFont", sans-serif; font-weight: 900; }
+/* 螢光綠的字一律用源泉圓體 H（要寫在上面那行後面才蓋得過去） */
+.neon { font-family: "NeonFont", "TitleFont", "BodyFont", sans-serif; }
 .huge { font-size: min(27vw, 128px); line-height: 1.15; letter-spacing: 2px; }
 .title-xl { font-size: min(18vw, 84px); line-height: 1.25; }
 .title-lg { font-size: min(11vw, 52px); line-height: 1.3; }

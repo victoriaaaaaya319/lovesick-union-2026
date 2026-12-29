@@ -34,7 +34,7 @@
 需要 `pip install fonttools brotli`，在這個資料夾執行：
 
 ```
-python tools/make-fonts.py <NotoSansMonoCJKtc-Regular.otf 的路徑> <NotoSansCJKtc-Black.otf 的路徑> <NotoSansCJKtc-Bold.otf 的路徑>
+python tools/make-fonts.py <NotoSansMonoCJKtc-Regular.otf 的路徑> <NotoSansCJKtc-Black.otf 的路徑> <NotoSansCJKtc-Bold.otf 的路徑> <GenSenRounded2-H.ttc 的路徑>
 ```
 
 ## 發佈到 GitHub Pages
