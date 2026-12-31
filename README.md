@@ -29,6 +29,10 @@
 - 電腦可以用鍵盤左右鍵
 - 每一頁停留幾秒：`index.html` 裡各頁的 `data-dur`（毫秒）
 
+## 背景音樂
+
+音樂檔是 `media/bgm.mp3`（128kbps，循環播放）。要換音樂就用同樣的檔名蓋掉，再把 `index.html` 裡 `media/bgm.mp3?v=1` 的數字加一。瀏覽器規定要先點一下才能出聲，所以是從封面點進去才開始播；右上角的喇叭按鈕可以關掉。音量在 `app.js` 的 `bgm.volume`。
+
 ## 重做字型
 
 需要 `pip install fonttools brotli`，在這個資料夾執行：

@@ -360,6 +360,41 @@
     });
   });
   $("#btn-replay").addEventListener("click", () => show(0));
+
+  /* ---------- 背景音樂 ----------
+     瀏覽器不准網頁一打開就自己出聲，要使用者先點一下、滑一下或按鍵才行，
+     所以第一次操作（通常是在封面點「開始」）的時候才開始播，播了才顯示右上角的開關。 */
+  const bgm = $("#bgm");
+  const soundBtn = $("#btn-sound");
+  const firstTouches = ["pointerup", "touchend", "click", "keydown"];
+  let soundOn = true; // 使用者要不要聽（按右上角的按鈕切換）
+  let started = false;
+  bgm.volume = 0.6;
+  function playMusic() {
+    if (!soundOn || document.hidden) return;
+    const p = bgm.play();
+    if (!p) return;
+    p.then(() => {
+      if (started) return;
+      started = true;
+      soundBtn.hidden = false;
+      firstTouches.forEach((t) => document.removeEventListener(t, playMusic, true));
+    }).catch(() => { /* 還不能播（還沒被當成使用者操作），下一次操作再試 */ });
+  }
+  firstTouches.forEach((t) => document.addEventListener(t, playMusic, true));
+  soundBtn.addEventListener("click", (e) => {
+    if (e.detail) soundBtn.blur();
+    soundOn = !soundOn;
+    if (soundOn) playMusic(); else bgm.pause();
+    soundBtn.classList.toggle("muted", !soundOn);
+    soundBtn.setAttribute("aria-label", soundOn ? "關閉音樂" : "開啟音樂");
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+  });
+  // 切到別的分頁或把手機螢幕關掉就先停，回來再接著播
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) bgm.pause();
+    else if (started) playMusic();
+  });
   document.addEventListener("keydown", (e) => {
     if (guideOpen) { if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Escape") closeGuide(); return; }
     if (e.key === "ArrowRight") show(idx + 1);

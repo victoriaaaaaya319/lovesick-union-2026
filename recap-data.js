@@ -7,7 +7,7 @@ const RECAP = {
 
   /* 結尾的續約按鈕：label 是按鈕上的字，url 是點了要開的連結（跟心理測驗的升級按鈕同一個）
      url 留空就不會出現這顆按鈕 */
-  renew: { label: "立即升級 2027 真金工友", url: "https://s.no8.io/link/channels/RBE3uqEn3g" },
+  renew: { label: "2027工友持續招募", url: "https://s.no8.io/link/channels/RBE3uqEn3g" },
 
   /* 第一章：工友人數
      total  = 目前會員數
